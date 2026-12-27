@@ -1,95 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inter Camp Football Tournament</title>
-<style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0f172a;color:white}
-header{background:#16a34a;padding:15px;text-align:center}
-header h1{margin:0;font-size:22px}header p{margin:5px 0 0;opacity:.9}
-.tabs{display:flex;background:#1e293b;position:sticky;top:0}
-.tabs button{flex:1;padding:12px;border:0;background:none;color:white;font-weight:bold}
-.tabs button.active{background:#16a34a}
-.page{display:none;padding:15px}.page.active{display:block}
-.card{background:#1e293b;padding:12px;border-radius:10px;margin-bottom:12px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:8px;text-align:center;border-bottom:1px solid #334155}
-th{background:#16a34a}input,select{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0}
-.btn{background:#16a34a;color:white;border:0;padding:12px;width:100%;border-radius:8px;font-weight:bold;font-size:16px}
-.match{display:flex;justify-content:space-between;align-items:center}
-.score{font-weight:bold;font-size:18px;background:#0f172a;padding:5px 12px;border-radius:8px}
-.small{font-size:12px;opacity:.7}
-</style>
-</head>
-<body>
-<header><h1>⚽ INTER CAMP FOOTBALL</h1><p>Fixture • Results • Points Table • Top Scorers</p></header>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAMP-17 Inter Camp Football 2026/2027</title>
+<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#04120a;color:#fff}
+header{background:linear-gradient(90deg,#0a3d1f,#d4af37,#0a3d1f);padding:14px;text-align:center}
+header h1{margin:0;font-size:20px;color:#fff}header p{margin:4px 0;font-size:12px}
+.tabs{display:flex;background:#0a2a16;position:sticky;top:0;z-index:9}
+.tabs button{flex:1;padding:11px 2px;border:0;background:none;color:#fff;font-weight:bold;font-size:12px}
+.tabs button.active{background:#d4af37;color:#000}
+.page{display:none;padding:12px}.page.active{display:block}
+.card{background:#0f2a1a;border:1px solid #d4af37;padding:12px;border-radius:12px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:7px 3px;text-align:center;border-bottom:1px solid #2a4a35}
+th{background:#d4af37;color:#000}td:first-child{font-weight:bold}
+input,select{width:100%;padding:11px;margin:5px 0;border-radius:8px;border:0;background:#fff;color:#000}
+.btn{background:#d4af37;color:#000;border:0;padding:12px;width:100%;border-radius:8px;font-weight:bold;font-size:15px}
+.top1{background:#d4af37;color:#000}.top2{background:#c0c0c0;color:#000}.top3{background:#cd7f32;color:#fff}
+.badge{display:inline-block;background:#d4af37;color:#000;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:bold}
+.small{font-size:11px;opacity:.8}.green{color:#7CFC00}
+</style></head><body>
+<header><h1>🏆 CAMP-17</h1><h1>INTER CAMP FOOTBALL TOURNAMENT 2026 / 2027</h1><p>Updated on 26/12/2026 • Group Standings • Results • Top Scorers</p></header>
 <div class="tabs">
 <button class="active" onclick="show('home',this)">Home</button>
-<button onclick="show('fixture',this)">Fixture</button>
 <button onclick="show('table',this)">Table</button>
 <button onclick="show('scorer',this)">Scorers</button>
+<button onclick="show('results',this)">Results</button>
 <button onclick="show('admin',this)">Admin</button>
 </div>
 
-<div id="home" class="page active"><div id="homeList"></div></div>
-<div id="fixture" class="page"><div id="fixtureList"></div></div>
-<div id="table" class="page"><h3>Group A</h3><div id="tableA"></div><h3>Group B</h3><div id="tableB"></div></div>
+<div id="home" class="page active">
+<div class="card"><b>🔥 LATEST RESULT - 26/12/2026</b><br><br><div style="display:flex;justify-content:space-between;align-items:center"><b>Bayern FC</b><b style="font-size:24px">0 - 1</b><b>United Souls FC</b></div><p class="small">⚽ Rai Ullah 43' • FT</p><p class="small">Shot 7-5 | On Target 5-4 | Possession 54%-46% | Fouls 4-8 | Corners 3-1</p></div>
+<div class="card"><b>🏆 GROUP A TOP:</b> 1. Youth Academy FC - 7 Pts<br><b>🏆 GROUP B TOP:</b> 1. United Souls FC - 10 Pts<br><br><b>⚽ TOP SCORER:</b> Dil MD (BFC) 3, Hamid Ullah (YAFC) 3, Rai Ullah (USFC) 3</div>
+<div class="card"><b>14 Teams • 2 Groups • Semi-Final • Final</b><br><span class="small">Camp-17 Inter Camp Football Tournament</span></div>
+</div>
+
+<div id="table" class="page">
+<h3 style="color:#d4af37">GROUP A</h3><div id="tableA"></div>
+<h3 style="color:#d4af37">GROUP B</h3><div id="tableB"></div>
+<p class="small">MP=Match, W=Win, D=Draw, L=Loss, Pts=Points, GF=Goals For, GA=Goals Against, GD=Goal Diff, YC=Yellow, RC=Red</p>
+</div>
+
 <div id="scorer" class="page"><div id="scorerList"></div></div>
 
+<div id="results" class="page">
+<div class="card"><b>Bayern FC 0-1 United Souls FC</b><br><span class="small">26/12/2026 • Rai Ullah 43'</span></div>
+<div class="card"><b>Aur Results Admin se add karo</b><br><span class="small">Admin Panel me jaake Result daalo, yahan aa jayega</span></div>
+<div id="extraResults"></div>
+</div>
+
 <div id="admin" class="page">
-<div class="card"><h3>Admin Login</h3>
-<input id="pass" type="password" placeholder="Password likho - 1234">
-<button class="btn" onclick="login()">Login</button>
-<p class="small">Password: 1234 (baad me badal sakte ho)</p></div>
+<div class="card"><h3>Admin Login</h3><input id="pass" type="password" placeholder="Password: 1234"><button class="btn" onclick="login()">Login</button></div>
 <div id="adminPanel" style="display:none">
-<div class="card"><h3>Result Daalo</h3>
-<select id="matchSel"></select>
-<input id="g1" type="number" placeholder="Team 1 Goals">
-<input id="g2" type="number" placeholder="Team 2 Goals">
-<button class="btn" onclick="saveResult()">Save Result</button></div>
-<div class="card"><h3>Top Scorer Add Karo</h3>
-<input id="pName" placeholder="Player Name">
-<input id="pTeam" placeholder="Camp / Team Name">
-<input id="pGoal" type="number" placeholder="Goals">
-<button class="btn" onclick="addScorer()">Add Scorer</button></div>
-<button class="btn" style="background:#dc2626" onclick="resetAll()">Sab Reset Karo</button>
-</div></div>
+<div class="card"><h3>Scorer Add / Update</h3><input id="pName" placeholder="Player Name - jaise Rai Ullah 10"><input id="pTeam" placeholder="Team Short - jaise USFC"><input id="pGoal" type="number" placeholder="Goals"><button class="btn" onclick="addScorer()">Add Scorer</button></div>
+<div class="card"><h3>Result Add Karo</h3><input id="rText" placeholder="Jaise: Youth Academy 2-1 Bullet FC"><button class="btn" onclick="addResult()">Add Result</button></div>
+<button class="btn" style="background:#dc2626;color:#fff" onclick="resetAll()">Sab Reset</button></div></div>
 
 <script>
-let teamsA=["Camp 1","Camp 2","Camp 3","Camp 4"];
-let teamsB=["Camp 5","Camp 6","Camp 7","Camp 8"];
-let defMatches=[
-{t1:"Camp 1",t2:"Camp 2",g1:null,g2:null,group:"A",date:"Match 1"},
-{t1:"Camp 3",t2:"Camp 4",g1:null,g2:null,group:"A",date:"Match 2"},
-{t1:"Camp 5",t2:"Camp 6",g1:null,g2:null,group:"B",date:"Match 3"},
-{t1:"Camp 7",t2:"Camp 8",g1:null,g2:null,group:"B",date:"Match 4"},
-{t1:"Camp 1",t2:"Camp 3",g1:null,g2:null,group:"A",date:"Match 5"},
-{t1:"Camp 2",t2:"Camp 4",g1:null,g2:null,group:"A",date:"Match 6"},
-{t1:"Camp 5",t2:"Camp 7",g1:null,g2:null,group:"B",date:"Match 7"},
-{t1:"Camp 6",t2:"Camp 8",g1:null,g2:null,group:"B",date:"Match 8"},
-];
-let matches=JSON.parse(localStorage.getItem("matches")||JSON.stringify(defMatches));
-let scorers=JSON.parse(localStorage.getItem("scorers")||"[]");
+let tableA=[
+["Youth Academy FC",4,2,1,1,7,3,2,1,7,0],["Arakan Dream FC",4,1,3,0,6,3,1,2,6,2],["Arakan S FC",4,1,3,0,6,1,0,1,4,0],["Peace Seeker FC",4,1,2,1,5,2,1,1,4,1],["Elite Titan FC",3,0,3,0,3,0,0,0,2,0],["Bullet FC",4,0,3,1,3,1,3,-2,5,0],["Diamond Star FC",3,0,1,2,1,0,3,-3,4,0]];
+let tableB=[
+["United Souls FC",4,3,1,0,10,4,1,3,2,0],["Bangladesh FC",4,2,1,1,7,4,2,2,7,0],["Bayern FC",4,2,1,1,7,4,3,1,3,0],["Golden Eagle FC",3,1,1,1,4,2,2,0,6,0],["Arakan Rising FC",4,1,1,2,4,3,4,-1,6,2],["Arakan J FC",4,0,2,2,2,2,5,-3,4,1],["Bright Golden FC",3,0,1,2,1,1,3,-2,6,0]];
+let defScorers=[
+["Dil MD 10","BFC",3],["Hamid Ullah 6","YAFC",3],["Rai Ullah 10","USFC",3],["Suthing 10","ADFC",2],["R8 Ullah RA 17","GAFC",2],["Hares 9","BDFC",2],["Omar Faruk 47","ASFC",1],["Reyaz 14","AJFC",1],["Ayas 19","PSFC",1],["Yasin Arfat 7","PSFC",1],["Jahid Ullah 10","ARFC",1],["Arfan 22","AJFC",1],["Shaker 7","BDFC",1],["Nur Alam 17","USFC",1],["Ahmed 8","ARFC",1],["Omar Faruk 6","BDFC",1],["Anamul Hasan 7","ARFC",1],["Shorif 77","BGFC",1],["MD Junaid 10","BFC",1],["Arif Ullah 17","ADFC",1]];
+let scorers=JSON.parse(localStorage.getItem("camp17_scorers")||JSON.stringify(defScorers.map(s=>({name:s[0],team:s[1],goals:s[2]}))));
+let extra=JSON.parse(localStorage.getItem("camp17_results")||"[]");
+function makeTable(arr){let h=`<table><tr><th>Top</th><th style="text-align:left">Team</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>Pts</th><th>GF</th><th>GA</th><th>GD</th><th>YC</th><th>RC</th></tr>`;let r=arr.map((t,i)=>`<tr><td class="${i==0?'top1':i==1?'top2':i==2?'top3':''}">${i+1}</td><td style="text-align:left">${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td><td>${t[4]}</td><td><b>${t[5]}</b></td><td>${t[6]}</td><td>${t[7]}</td><td>${t[8]}</td><td>${t[9]}</td><td>${t[10]}</td></tr>`).join('');return h+r+`</table>`;}
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active');render();}
-function render(){
-let fh=matches.map((m,i)=>`<div class="card"><div class="small">${m.date} • Group ${m.group}</div><div class="match"><b>${m.t1}</b><span class="score">${m.g1==null?"-":m.g1} - ${m.g2==null?"-":m.g2}</span><b>${m.t2}</b></div><div class="small">${m.g1==null?"Upcoming":"Full Time"}</div></div>`).join('');
-document.getElementById('homeList').innerHTML=fh;document.getElementById('fixtureList').innerHTML=fh;
-document.getElementById('tableA').innerHTML=makeTable("A");document.getElementById('tableB').innerHTML=makeTable("B");
-document.getElementById('scorerList').innerHTML=scorers.length?scorers.sort((a,b)=>b.goals-a.goals).map((s,i)=>`<div class="card"><b>${i+1}. ${s.name}</b> - ${s.team} <span style="float:right">⚽ ${s.goals}</span></div>`).join(''):`<div class="card">Abhi koi scorer nahi hai. Admin se add karo.</div>`;
-document.getElementById('matchSel').innerHTML=matches.map((m,i)=>`<option value="${i}">${m.t1} vs ${m.t2}</option>`).join('');
-}
-function makeTable(g){
-let teams=g=="A"?teamsA:teamsB;let st={};teams.forEach(t=>st[t]={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});
-matches.filter(m=>m.group==g&&m.g1!=null).forEach(m=>{st[m.t1].p++;st[m.t2].p++;st[m.t1].gf+=m.g1;st[m.t1].ga+=m.g2;st[m.t2].gf+=m.g2;st[m.t2].ga+=m.g1;if(m.g1>m.g2){st[m.t1].w++;st[m.t1].pts+=3;st[m.t2].l++;}else if(m.g1<m.g2){st[m.t2].w++;st[m.t2].pts+=3;st[m.t1].l++;}else{st[m.t1].d++;st[m.t2].d++;st[m.t1].pts++;st[m.t2].pts++;}});
-let rows=Object.entries(st).sort((a,b)=>b[1].pts-a[1].pts||(b[1].gf-b[1].ga)-(a[1].gf-a[1].ga)).map(([t,s],i)=>`<tr><td>${i+1}</td><td style="text-align:left">${t}</td><td>${s.p}</td><td>${s.w}</td><td>${s.d}</td><td>${s.l}</td><td>${s.gf}-${s.ga}</td><td><b>${s.pts}</b></td></tr>`).join('');
-return `<table><tr><th>#</th><th style="text-align:left">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF-GA</th><th>Pts</th></tr>${rows}</table>`;
-}
+function render(){document.getElementById('tableA').innerHTML=makeTable(tableA);document.getElementById('tableB').innerHTML=makeTable(tableB);
+document.getElementById('scorerList').innerHTML=`<div class="card"><b>TOP GOAL SCORERS - Updated 26/12/2026</b></div>`+scorers.sort((a,b)=>b.goals-a.goals).map((s,i)=>`<div class="card"><span class="${i==0?'top1':i==1?'top2':i==2?'top3':''}" style="padding:4px 10px;border-radius:8px;font-weight:bold">${i+1}.</span> <b>${s.name}</b> - ${s.team} <span style="float:right">⚽ <b>${s.goals}</b></span></div>`).join('');
+document.getElementById('extraResults').innerHTML=extra.map(r=>`<div class="card"><b>${r}</b></div>`).join('');}
 function login(){if(document.getElementById('pass').value=="1234"){document.getElementById('adminPanel').style.display="block";alert("Login ho gaya!")}else alert("Galat password");}
-function saveResult(){let i=document.getElementById('matchSel').value;matches[i].g1=+document.getElementById('g1').value;matches[i].g2=+document.getElementById('g2').value;localStorage.setItem("matches",JSON.stringify(matches));render();alert("Result save ho gaya!");}
-function addScorer(){let n=document.getElementById('pName').value;let t=document.getElementById('pTeam').value;let g=+document.getElementById('pGoal').value;if(!n)return alert("Naam likho");scorers.push({name:n,team:t,goals:g});localStorage.setItem("scorers",JSON.stringify(scorers));render();alert("Scorer add ho gaya!");}
-function resetAll(){if(confirm("Sab delete karna hai?")){localStorage.clear();location.reload();}}
+function addScorer(){let n=document.getElementById('pName').value,t=document.getElementById('pTeam').value,g=+document.getElementById('pGoal').value;if(!n)return alert("Naam likho");scorers.push({name:n,team:t,goals:g});localStorage.setItem("camp17_scorers",JSON.stringify(scorers));render();alert("Scorer add ho gaya!");}
+function addResult(){let r=document.getElementById('rText').value;if(!r)return;extra.push(r);localStorage.setItem("camp17_results",JSON.stringify(extra));render();alert("Result add ho gaya!");}
+function resetAll(){if(confirm("Sab reset karna hai?")){localStorage.clear();location.reload();}}
 render();
-</script>
-</body>
-</html>
+</script></body></html>
