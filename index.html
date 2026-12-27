@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inter Camp Football Tournament</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0f172a;color:white}
+header{background:#16a34a;padding:15px;text-align:center}
+header h1{margin:0;font-size:22px}header p{margin:5px 0 0;opacity:.9}
+.tabs{display:flex;background:#1e293b;position:sticky;top:0}
+.tabs button{flex:1;padding:12px;border:0;background:none;color:white;font-weight:bold}
+.tabs button.active{background:#16a34a}
+.page{display:none;padding:15px}.page.active{display:block}
+.card{background:#1e293b;padding:12px;border-radius:10px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;text-align:center;border-bottom:1px solid #334155}
+th{background:#16a34a}input,select{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0}
+.btn{background:#16a34a;color:white;border:0;padding:12px;width:100%;border-radius:8px;font-weight:bold;font-size:16px}
+.match{display:flex;justify-content:space-between;align-items:center}
+.score{font-weight:bold;font-size:18px;background:#0f172a;padding:5px 12px;border-radius:8px}
+.small{font-size:12px;opacity:.7}
+</style>
+</head>
+<body>
+<header><h1>⚽ INTER CAMP FOOTBALL</h1><p>Fixture • Results • Points Table • Top Scorers</p></header>
+<div class="tabs">
+<button class="active" onclick="show('home',this)">Home</button>
+<button onclick="show('fixture',this)">Fixture</button>
+<button onclick="show('table',this)">Table</button>
+<button onclick="show('scorer',this)">Scorers</button>
+<button onclick="show('admin',this)">Admin</button>
+</div>
+
+<div id="home" class="page active"><div id="homeList"></div></div>
+<div id="fixture" class="page"><div id="fixtureList"></div></div>
+<div id="table" class="page"><h3>Group A</h3><div id="tableA"></div><h3>Group B</h3><div id="tableB"></div></div>
+<div id="scorer" class="page"><div id="scorerList"></div></div>
+
+<div id="admin" class="page">
+<div class="card"><h3>Admin Login</h3>
+<input id="pass" type="password" placeholder="Password likho - 1234">
+<button class="btn" onclick="login()">Login</button>
+<p class="small">Password: 1234 (baad me badal sakte ho)</p></div>
+<div id="adminPanel" style="display:none">
+<div class="card"><h3>Result Daalo</h3>
+<select id="matchSel"></select>
+<input id="g1" type="number" placeholder="Team 1 Goals">
+<input id="g2" type="number" placeholder="Team 2 Goals">
+<button class="btn" onclick="saveResult()">Save Result</button></div>
+<div class="card"><h3>Top Scorer Add Karo</h3>
+<input id="pName" placeholder="Player Name">
+<input id="pTeam" placeholder="Camp / Team Name">
+<input id="pGoal" type="number" placeholder="Goals">
+<button class="btn" onclick="addScorer()">Add Scorer</button></div>
+<button class="btn" style="background:#dc2626" onclick="resetAll()">Sab Reset Karo</button>
+</div></div>
+
+<script>
+let teamsA=["Camp 1","Camp 2","Camp 3","Camp 4"];
+let teamsB=["Camp 5","Camp 6","Camp 7","Camp 8"];
+let defMatches=[
+{t1:"Camp 1",t2:"Camp 2",g1:null,g2:null,group:"A",date:"Match 1"},
+{t1:"Camp 3",t2:"Camp 4",g1:null,g2:null,group:"A",date:"Match 2"},
+{t1:"Camp 5",t2:"Camp 6",g1:null,g2:null,group:"B",date:"Match 3"},
+{t1:"Camp 7",t2:"Camp 8",g1:null,g2:null,group:"B",date:"Match 4"},
+{t1:"Camp 1",t2:"Camp 3",g1:null,g2:null,group:"A",date:"Match 5"},
+{t1:"Camp 2",t2:"Camp 4",g1:null,g2:null,group:"A",date:"Match 6"},
+{t1:"Camp 5",t2:"Camp 7",g1:null,g2:null,group:"B",date:"Match 7"},
+{t1:"Camp 6",t2:"Camp 8",g1:null,g2:null,group:"B",date:"Match 8"},
+];
+let matches=JSON.parse(localStorage.getItem("matches")||JSON.stringify(defMatches));
+let scorers=JSON.parse(localStorage.getItem("scorers")||"[]");
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active');render();}
+function render(){
+let fh=matches.map((m,i)=>`<div class="card"><div class="small">${m.date} • Group ${m.group}</div><div class="match"><b>${m.t1}</b><span class="score">${m.g1==null?"-":m.g1} - ${m.g2==null?"-":m.g2}</span><b>${m.t2}</b></div><div class="small">${m.g1==null?"Upcoming":"Full Time"}</div></div>`).join('');
+document.getElementById('homeList').innerHTML=fh;document.getElementById('fixtureList').innerHTML=fh;
+document.getElementById('tableA').innerHTML=makeTable("A");document.getElementById('tableB').innerHTML=makeTable("B");
+document.getElementById('scorerList').innerHTML=scorers.length?scorers.sort((a,b)=>b.goals-a.goals).map((s,i)=>`<div class="card"><b>${i+1}. ${s.name}</b> - ${s.team} <span style="float:right">⚽ ${s.goals}</span></div>`).join(''):`<div class="card">Abhi koi scorer nahi hai. Admin se add karo.</div>`;
+document.getElementById('matchSel').innerHTML=matches.map((m,i)=>`<option value="${i}">${m.t1} vs ${m.t2}</option>`).join('');
+}
+function makeTable(g){
+let teams=g=="A"?teamsA:teamsB;let st={};teams.forEach(t=>st[t]={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});
+matches.filter(m=>m.group==g&&m.g1!=null).forEach(m=>{st[m.t1].p++;st[m.t2].p++;st[m.t1].gf+=m.g1;st[m.t1].ga+=m.g2;st[m.t2].gf+=m.g2;st[m.t2].ga+=m.g1;if(m.g1>m.g2){st[m.t1].w++;st[m.t1].pts+=3;st[m.t2].l++;}else if(m.g1<m.g2){st[m.t2].w++;st[m.t2].pts+=3;st[m.t1].l++;}else{st[m.t1].d++;st[m.t2].d++;st[m.t1].pts++;st[m.t2].pts++;}});
+let rows=Object.entries(st).sort((a,b)=>b[1].pts-a[1].pts||(b[1].gf-b[1].ga)-(a[1].gf-a[1].ga)).map(([t,s],i)=>`<tr><td>${i+1}</td><td style="text-align:left">${t}</td><td>${s.p}</td><td>${s.w}</td><td>${s.d}</td><td>${s.l}</td><td>${s.gf}-${s.ga}</td><td><b>${s.pts}</b></td></tr>`).join('');
+return `<table><tr><th>#</th><th style="text-align:left">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF-GA</th><th>Pts</th></tr>${rows}</table>`;
+}
+function login(){if(document.getElementById('pass').value=="1234"){document.getElementById('adminPanel').style.display="block";alert("Login ho gaya!")}else alert("Galat password");}
+function saveResult(){let i=document.getElementById('matchSel').value;matches[i].g1=+document.getElementById('g1').value;matches[i].g2=+document.getElementById('g2').value;localStorage.setItem("matches",JSON.stringify(matches));render();alert("Result save ho gaya!");}
+function addScorer(){let n=document.getElementById('pName').value;let t=document.getElementById('pTeam').value;let g=+document.getElementById('pGoal').value;if(!n)return alert("Naam likho");scorers.push({name:n,team:t,goals:g});localStorage.setItem("scorers",JSON.stringify(scorers));render();alert("Scorer add ho gaya!");}
+function resetAll(){if(confirm("Sab delete karna hai?")){localStorage.clear();location.reload();}}
+render();
+</script>
+</body>
+</html>
